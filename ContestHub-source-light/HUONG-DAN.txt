@@ -1,0 +1,92 @@
+ContestHub — Tổng hợp cuộc thi trực tuyến
+=========================================
+
+CÁCH CHẠY
+---------
+Bấm đúp  ContestHub.exe
+(Tải bản mới: chạy ContestHub-Setup.cmd — nhớ TẮT app trước.)
+
+Lần đầu chạy, app tự tạo thư mục  data\  cạnh file .exe để lưu:
+  - accounts.json   tài khoản các cuộc thi (có mật khẩu — giữ riêng, đừng chia sẻ)
+  - config.json     giao diện + cấu hình AI
+  - contests.json   các cuộc thi tự thêm từ kết quả quét
+  - answers.json    kho đáp án đã học
+
+THƯ MỤC data\ NẰM CẠNH FILE .EXE, KHÔNG nằm trong .exe.
+  → Cập nhật bản mới = chỉ thay file .exe, dữ liệu giữ nguyên.
+  → Muốn mang sang máy khác: chép CẢ .exe + thư mục data\.
+
+CÁC TAB
+-------
+Cuộc thi     Danh sách cuộc thi + hạn nộp + số lượt còn lại.
+             Nút "Làm mới hạn" đọc lại hạn thật từ trang thi.
+             Thẻ có viền cam = sắp hết hạn (dưới 3 ngày).
+             Thẻ mờ = đã hết hạn.
+
+Tài khoản     Thêm/sửa tài khoản cho từng cuộc thi. Mỗi tài khoản gán
+             được 1 proxy riêng. Ô "để trống = giữ mật khẩu cũ" khi sửa.
+
+Proxy        Kho proxy. Dán nhiều dòng một lúc được, hỗ trợ các dạng:
+               host:port
+               user:pass@host:port
+               host:port:user:pass
+               user:pass:host:port
+               socks5://host:port
+             Bấm "Kiểm tra" để biết proxy nào còn sống.
+
+Quét cuộc thi mới
+             Tìm trên web các cuộc thi trực tuyến đang mở. Kết quả có 3 mức:
+               NÊN THÊM  — rõ ràng là cuộc thi đang mở
+               CÓ THỂ     — có thể, thiếu thông tin
+               LOẠI       — không phải cuộc thi
+             Bấm "+ Thêm" để đưa vào danh sách chính (chỉ theo dõi được hạn
+             và mở trang thi — KHÔNG tự làm bài).
+             Kết quả lưu 15 phút; bấm "Làm mới" để quét lại từ đầu.
+
+Cài đặt      Giao diện sáng/tối, màu nhấn, cỡ chữ, và cấu hình AI.
+             Đổi giao diện/cỡ chữ được lưu ngay, không cần bấm Lưu.
+
+BA CUỘC THI TỰ ĐỘNG HOÀN TOÀN
+-----------------------------
+  BHTG   cuocthi.div.gov.vn          đăng nhập bằng SĐT + mật khẩu
+  QĐND   tracnghiem.qdnd.vn          đăng nhập bằng email + mật khẩu
+  ATGT   antoangiaothong.dantri.com.vn  không cần tài khoản, chỉ cần
+         Họ tên + SĐT + CCCD (điền ở tab Tài khoản)
+
+Ba cuộc thi này bấm "Làm bài" là app tự đăng nhập, mở đề và tự tô đáp án
+trắc nghiệm. Phần TỰ LUẬN KHÔNG tự làm — bấm "Nhờ AI viết" hoặc tự viết.
+
+CẤU HÌNH AI (cho phần tự luận)
+------------------------------
+Tab Cài đặt → địa chỉ máy chủ AI + khoá truy cập + tên mô hình.
+Mặc định trỏ tới 9router ở http://127.0.0.1:20128/v1
+Mô hình chạy được: oc/mimo-v2.6-flash-free, POWER_COMBO
+Mô hình KHÔNG chạy: glm-4.6 (404), kira/* (khác key)
+
+SỰ CỐ THƯỜNG GẶP
+----------------
+"Máy chủ trang thi đang lỗi (5xx)"  → trang thi lỗi, thử lại sau.
+"Trang thi từ chối đăng nhập"      → sai SĐT/email hoặc mật khẩu.
+                                     Kiểm tra ở tab Tài khoản.
+"Hết thời gian chờ"                → mạng chậm; nếu dùng proxy, thử tắt proxy
+                                     của tài khoản đó.
+"App mở ra, bấm không phản hồi"    → xem file app.log cạnh file .exe (ghi tự
+                                     động mọi lỗi). Gửi file đó để được hỗ trợ.
+"Không lưu được cài đặt"           → thư mục data\ bị khoá/read-only hoặc ổ đầy.
+"Mất danh sách cuộc thi đã thêm"   → tab Cuộc thi có nút "Khôi phục .bak": bấm là
+                                     app lấy lại data\contests.json.bak (danh sách trước lần
+                                     ghi hỏng) và đưa vào danh sách ngay. Nếu .bak cũng hỏng thì
+                                     data\contests.json.corrupt giữ lại bytes gốc để tự khôi phục.
+
+GHI CHÚ
+-------
+- App chỉ chạy 1 cửa sổ; bấm lần 2 sẽ bật lại cửa sổ cũ.
+- Mật khẩu lưu dạng chữ thường trong data\accounts.json — máy dùng chung thì
+  nên cân nhắc.
+- Đóng app hoặc bấm "← Quay lại" giữa lúc làm bài SẼ MẤT đáp án đã chọn:
+  đáp án chỉ nằm trong bộ nhớ, không lưu ra file. Làm bài xong hãy nộp ngay.
+- Muốn dùng máy khác: chép CẢ file ContestHub.exe + thư mục data\ sang.
+- Kho đáp án (data\answers.json) CHỈ lớn lên từ đáp án LẤY ĐƯỢC TỪ MÁY CHỦ
+  (đề nhúng sẵn đáp án). Hiện không cuộc thi nào còn nguồn đó, nên số câu
+  trong kho đứng yên là BÌNH THƯỜNG: câu AI đoán KHÔNG được ghi vào kho
+  (đoán sai mà ghi là ghi một đáp án sai như đúng). Đừng "sửa" điều này.
